@@ -1,0 +1,10 @@
+{
+  "task_id": "INNO-VIS-002",
+  "reward": "visual_mcq_reward",
+  "verified_answer": "B",
+  "verified_value": "July",
+  "answer_matches_data": true,
+  "status": "validated",
+  "image_file": "image.png",
+  "method": "Correct answer recomputed programmatically from the chart data in src/visual_factory.py and asserted equal to task_spec.json correct_answer."
+}

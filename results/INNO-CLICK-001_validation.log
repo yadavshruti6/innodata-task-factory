@@ -1,0 +1,86 @@
+# Validation log for INNO-CLICK-001
+# Started: 2026-12-06T06:25:32.431479+00:00 UTC
+# base_commit: 5e7cf6b6db197de4259e91b299bd4313beb481b4
+# source_commit: c4dd0cd968f61d0ee7a163af810bd695ed893ec3
+# fail_to_pass: ['tests/test_commands.py::test_deprecated_help_text_is_not_translated']
+# pass_to_pass: ['tests/test_commands.py::test_deprecated_in_help_messages[True-CLI HELP]', 'tests/test_commands.py::test_deprecated_in_help_messages[True-None]', 'tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-CLI HELP]', 'tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-None]', 'tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-True]']
+
+## Resetting existing worktree /home/hatch/workspace/innodata-task-factory/.cache/eval-INNO-CLICK-001
+
+$ git -C /home/hatch/workspace/innodata-task-factory/.cache/eval-INNO-CLICK-001 checkout 5e7cf6b6db197de4259e91b299bd4313beb481b4
+M	src/click/core.py
+M	tests/test_commands.py
+HEAD is now at 5e7cf6b Document `less` interruption behavior (#3900)
+[exit code 0]
+
+$ git -C /home/hatch/workspace/innodata-task-factory/.cache/eval-INNO-CLICK-001 checkout -- .
+[exit code 0]
+
+$ git -C /home/hatch/workspace/innodata-task-factory/.cache/eval-INNO-CLICK-001 clean -fd
+[exit code 0]
+
+$ /home/hatch/workspace/innodata-task-factory/.venv/bin/python -c import click; print(click.__file__)
+/home/hatch/workspace/innodata-task-factory/.cache/eval-INNO-CLICK-001/src/click/__init__.py
+[exit code 0]
+# click imported from worktree src: True
+
+## Phase A: base commit + test_patch
+
+$ git -C /home/hatch/workspace/innodata-task-factory/.cache/eval-INNO-CLICK-001 apply /home/hatch/workspace/innodata-task-factory/task_packages/INNO-CLICK-001/test_patch.diff
+[exit code 0]
+
+$ /home/hatch/workspace/innodata-task-factory/.venv/bin/python -m pytest -v --tb=short tests/test_commands.py::test_deprecated_help_text_is_not_translated tests/test_commands.py::test_deprecated_in_help_messages[True-CLI HELP] tests/test_commands.py::test_deprecated_in_help_messages[True-None] tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-CLI HELP] tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-None] tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-True]
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/hatch/workspace/innodata-task-factory/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/hatch/workspace/innodata-task-factory/.cache/eval-INNO-CLICK-001
+configfile: pyproject.toml
+collecting ... collected 6 items
+
+tests/test_commands.py::test_deprecated_help_text_is_not_translated FAILED [ 16%]
+tests/test_commands.py::test_deprecated_in_help_messages[True-CLI HELP] PASSED [ 33%]
+tests/test_commands.py::test_deprecated_in_help_messages[True-None] PASSED [ 50%]
+tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-CLI HELP] PASSED [ 66%]
+tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-None] PASSED [ 83%]
+tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-True] PASSED [100%]
+
+=================================== FAILURES ===================================
+_________________ test_deprecated_help_text_is_not_translated __________________
+tests/test_commands.py:602: in test_deprecated_help_text_is_not_translated
+    assert "sub help (DEPRECATED: REASON)" in runner.invoke(sub, ["--help"]).output
+E   AssertionError: assert 'sub help (DEPRECATED: REASON)' in 'Usage: sub [OPTIONS]\n\n  SUB HELP (DEPRECATED: REASON)\n\nOPTIONS:\n  --help  Show this message and exit.\n'
+E    +  where 'Usage: sub [OPTIONS]\n\n  SUB HELP (DEPRECATED: REASON)\n\nOPTIONS:\n  --help  Show this message and exit.\n' = <Result okay>.output
+E    +    where <Result okay> = invoke(<Command sub>, ['--help'])
+E    +      where invoke = <click.testing.CliRunner object at 0x7dced6853c80>.invoke
+=========================== short test summary info ============================
+FAILED tests/test_commands.py::test_deprecated_help_text_is_not_translated - ...
+========================= 1 failed, 5 passed in 0.06s ==========================
+[exit code 1]
+
+## Phase B: base commit + test_patch + reference_patch
+
+$ git -C /home/hatch/workspace/innodata-task-factory/.cache/eval-INNO-CLICK-001 apply /home/hatch/workspace/innodata-task-factory/task_packages/INNO-CLICK-001/reference_patch.diff
+[exit code 0]
+
+$ /home/hatch/workspace/innodata-task-factory/.venv/bin/python -m pytest -v --tb=short tests/test_commands.py::test_deprecated_help_text_is_not_translated tests/test_commands.py::test_deprecated_in_help_messages[True-CLI HELP] tests/test_commands.py::test_deprecated_in_help_messages[True-None] tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-CLI HELP] tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-None] tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-True]
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/hatch/workspace/innodata-task-factory/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/hatch/workspace/innodata-task-factory/.cache/eval-INNO-CLICK-001
+configfile: pyproject.toml
+collecting ... collected 6 items
+
+tests/test_commands.py::test_deprecated_help_text_is_not_translated PASSED [ 16%]
+tests/test_commands.py::test_deprecated_in_help_messages[True-CLI HELP] PASSED [ 33%]
+tests/test_commands.py::test_deprecated_in_help_messages[True-None] PASSED [ 50%]
+tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-CLI HELP] PASSED [ 66%]
+tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-None] PASSED [ 83%]
+tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-True] PASSED [100%]
+
+============================== 6 passed in 0.04s ===============================
+[exit code 0]
+
+## Verdict
+Phase A (fail_to_pass FAIL, pass_to_pass PASS): OK
+Phase B (all PASS after reference patch): OK
+VERDICT: PASS

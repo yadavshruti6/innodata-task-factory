@@ -1,0 +1,23 @@
+{
+  "task_id": "INNO-VIS-001",
+  "prompt": "You are given an image of a bar chart. Answer the multiple-choice question about the chart. Reply with only the letter of the correct option (A, B, C or D).",
+  "question": "Look at the bar chart titled 'Quarterly Revenue \u2014 FY 2026 ($M)'. What was the company's revenue in Q3?",
+  "options": {
+    "A": "$42M",
+    "B": "$47M",
+    "C": "$58M",
+    "D": "$71M"
+  },
+  "correct_answer": "B",
+  "answer_explanation": "The Q3 bar reaches 47 on the Revenue ($M) axis, and the value label above the Q3 bar reads 47. The other options are the revenues of Q1 ($42M), Q2 ($58M) and Q4 ($71M).",
+  "image_file": "image.png",
+  "repo_url": null,
+  "base_commit": null,
+  "environment": null,
+  "tests": null,
+  "reward_spec": {
+    "name": "visual_mcq_reward",
+    "type": "VisualMCQReward",
+    "correct_answer": "B"
+  }
+}

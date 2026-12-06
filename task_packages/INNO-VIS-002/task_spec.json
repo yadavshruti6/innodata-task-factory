@@ -1,0 +1,23 @@
+{
+  "task_id": "INNO-VIS-002",
+  "prompt": "You are given an image of a line chart. Answer the multiple-choice question about the chart. Reply with only the letter of the correct option (A, B, C or D).",
+  "question": "Look at the line chart titled 'Average Monthly Temperature \u2014 2026 (\u00b0C)'. In which month was the average temperature the highest?",
+  "options": {
+    "A": "June",
+    "B": "July",
+    "C": "August",
+    "D": "September"
+  },
+  "correct_answer": "B",
+  "answer_explanation": "The line peaks in July at 31\u00b0C, the highest labelled point on the chart. June is 29\u00b0C, August is 30\u00b0C and September is 26\u00b0C.",
+  "image_file": "image.png",
+  "repo_url": null,
+  "base_commit": null,
+  "environment": null,
+  "tests": null,
+  "reward_spec": {
+    "name": "visual_mcq_reward",
+    "type": "VisualMCQReward",
+    "correct_answer": "B"
+  }
+}

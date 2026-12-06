@@ -1,0 +1,36 @@
+{
+  "task_id": "INNO-CLICK-001",
+  "repo_url": "https://github.com/pallets/click",
+  "base_commit": "5e7cf6b6db197de4259e91b299bd4313beb481b4",
+  "source_commit": "c4dd0cd968f61d0ee7a163af810bd695ed893ec3",
+  "source_commit_message": "Stop passing a deprecated command's help text through `gettext`",
+  "started_utc": "2026-12-06T06:25:32.431479+00:00",
+  "phases": {
+    "base_with_test_patch": {
+      "description": "base commit + test_patch applied (reference patch NOT applied)",
+      "pytest_exit_code": 1,
+      "results": {
+        "tests/test_commands.py::test_deprecated_help_text_is_not_translated": "FAILED",
+        "tests/test_commands.py::test_deprecated_in_help_messages[True-CLI HELP]": "PASSED",
+        "tests/test_commands.py::test_deprecated_in_help_messages[True-None]": "PASSED",
+        "tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-CLI HELP]": "PASSED",
+        "tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-None]": "PASSED",
+        "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-True]": "PASSED"
+      }
+    },
+    "base_with_both_patches": {
+      "description": "base commit + test_patch + reference_patch applied",
+      "pytest_exit_code": 0,
+      "results": {
+        "tests/test_commands.py::test_deprecated_help_text_is_not_translated": "PASSED",
+        "tests/test_commands.py::test_deprecated_in_help_messages[True-CLI HELP]": "PASSED",
+        "tests/test_commands.py::test_deprecated_in_help_messages[True-None]": "PASSED",
+        "tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-CLI HELP]": "PASSED",
+        "tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-None]": "PASSED",
+        "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-True]": "PASSED"
+      }
+    }
+  },
+  "verdict": "PASS",
+  "finished_utc": "2026-12-06T06:25:33.574405+00:00"
+}

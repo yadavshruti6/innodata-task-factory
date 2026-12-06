@@ -1,0 +1,38 @@
+VISUAL TASK PROMPT TEMPLATE — Task Factory (Innodata AI Hackathon 2026)
+======================================================================
+NOTE: This is a deterministic template. No LLM call is made by the
+factory. The chart image is generated programmatically from the data
+below (see src/visual_factory.py) and the correct answer is recomputed
+from that same data in code. This template documents the exact prompt
+an agent receives when it is evaluated on a visual task.
+
+----------------------------------------------------------------------
+You are given an image of a chart. Answer the multiple-choice question
+about the chart. Reply with only the letter of the correct option
+(A, B, C or D).
+
+Chart data (the ground truth the image was drawn from):
+{chart_data_json}
+
+Question:
+{question}
+
+Options:
+A. {option_a}
+B. {option_b}
+C. {option_c}
+D. {option_d}
+----------------------------------------------------------------------
+
+How the template is filled in (deterministic rules):
+- {chart_data_json}: the exact data dict used to draw the chart.
+- {question}: asks for one value that is directly readable from the
+  chart (a single bar's value, the maximum/minimum point, a trend).
+- {option_a..d}: the correct value plus three distractors taken from
+  the same data (other bars / neighbouring months / close values), so
+  every option is plausible and only one is correct.
+- The correct answer is verified by recomputing it from the data in
+  src/visual_factory.py and asserting it equals the recorded
+  correct_answer before the package is written.
+- Reward: VisualMCQReward — 1.0 if the agent's letter matches
+  correct_answer, else 0.0.
